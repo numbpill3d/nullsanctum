@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>N̶U̶L̶L̶_SANCTUM ∴ you have been here before</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root {
+  --bg:      #040202;
+  --panel:   #0b0404;
+  --deep:    #020101;
+  --red:     #ff2020;
+  --ember:   #7d1010;
+  --darkred: #3d0a0a;
+  --text:    #b39c9c;
+  --dim:     #5f4a4a;
+  --faint:   #392a2a;
+  --border:  #4d1212;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+::selection { background: #3a0505; color: #ffdddd; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* full-page three.js background */
+#bg3d {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.crt {
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background: repeating-linear-gradient(0deg,
+    transparent, transparent 3px, rgba(0,0,0,0.10) 3px, rgba(0,0,0,0.10) 5px);
+}
+/* rare full-page inversion pulse */
+.invert-flash { animation: invflash 90ms linear; }
+@keyframes invflash {
+  0% { filter: invert(1) hue-rotate(180deg); }
+  100% { filter: none; }
+}
+
+.wrap { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 40px 18px 80px; }
+
+a { color: var(--red); text-decoration: none; }
+a:hover { background: var(--red); color: var(--deep); }
+
+pre { font-family: inherit; }
+
+/* zones */
+.zone-left  { display: grid; grid-template-columns: 220px 1fr; gap: 26px; }
+.zone-right { display: grid; grid-template-columns: 1fr 220px; gap: 26px; }
+@media (max-width: 680px) { .zone-left, .zone-right { grid-template-columns: 1fr; } }
+
+/* windows */
+.win { border: 2px solid var(--border); background: rgba(11,4,4,0.88); margin-bottom: 24px; }
+.win-bar {
+  background: var(--darkred);
+  border-bottom: 2px solid var(--border);
+  padding: 4px 10px;
+  display: flex; justify-content: space-between; align-items: center;
+  user-select: none;
+}
+.win-title { color: #ffb0b0; font-size: 12px; letter-spacing: 0.15em; }
+.win-ctl { color: var(--ember); font-size: 12px; letter-spacing: 2px; }
+.win-body { padding: 15px 17px; }
+
+/* sidebar boxes */
+.side-box { border: 1px solid var(--darkred); background: rgba(2,1,1,0.9); margin-bottom: 18px; }
+.side-label {
+  font-size: 10px; letter-spacing: 0.25em; color: var(--ember);
+  border-bottom: 1px dashed var(--darkred);
+  padding: 5px 10px; user-select: none;
+}
+.side-body { padding: 10px 12px; font-size: 11px; color: var(--dim); }
+
+.tj-canvas { display: block; width: 100%; height: 180px; cursor: crosshair; }
+.tj-caption {
+  font-size: 9px; letter-spacing: 0.2em; color: var(--faint);
+  text-align: center; padding: 4px 6px 7px;
+  border-top: 1px dashed var(--darkred);
+}
+
+/* wide corridor strip */
+.corridor-shell { border: 1px solid var(--darkred); background: var(--deep); margin: 46px 0; }
+#corridor { display: block; width: 100%; height: 240px; cursor: crosshair; }
+
+/* scrollboxes */
+.scrollbox { overflow-y: scroll; }
+.scrollbox::-webkit-scrollbar { width: 14px; }
+.scrollbox::-webkit-scrollbar-track { background: var(--deep); border-left: 1px solid var(--darkred); }
+.scrollbox::-webkit-scrollbar-thumb { background: var(--darkred); border: 1px solid var(--border); }
+.scrollbox::-webkit-scrollbar-thumb:hover { background: var(--ember); }
+.h-160 { max-height: 160px; }
+.h-260 { max-height: 260px; }
+.h-320 { max-height: 320px; }
+
+/* masthead */
+.masthead {
+  text-align: center; white-space: pre; color: var(--red);
+  font-size: 12px; line-height: 1.2; user-select: none;
+}
+.mast-sub { text-align: center; color: var(--dim); font-size: 11px; margin-top: 10px; letter-spacing: 0.2em; }
+.mast-stat { text-align: center; color: var(--faint); font-size: 11px; margin: 12px 0 44px; }
+.mast-stat b { color: var(--red); font-weight: normal; }
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+#main-sigil {
+  white-space: pre; text-align: center; font-size: 14px; line-height: 1.15;
+  color: var(--red); user-select: none; margin: 8px 0 6px;
+}
+.sigil-note { text-align: center; color: var(--faint); font-size: 10px; letter-spacing: 0.2em; margin-bottom: 34px; }
+
+.menu-row { padding: 2px 0; font-size: 11px; }
+.menu-row .key { color: var(--red); }
+
+/* bare zones */
+.bare { margin: 46px 0; font-size: 12px; color: var(--dim); }
+.bare-head { color: var(--red); font-size: 12px; letter-spacing: 0.3em; margin-bottom: 16px; white-space: pre; }
+.bare p { max-width: 66ch; margin-bottom: 12px; }
+.bare .hi { color: var(--text); }
+.bare-rule { color: var(--darkred); margin: 18px 0; user-select: none; white-space: pre; }
+
+/* archive rows */
+.sig-row { display: flex; gap: 20px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed var(--darkred); }
+.sig-row:last-child { border-bottom: none; }
+.sig-art { white-space: pre; font-size: 11px; line-height: 1.2; color: var(--ember); min-width: 90px; text-align: center; user-select: none; }
+.sig-row:hover .sig-art { color: var(--red); }
+.sig-info { font-size: 11px; color: var(--dim); }
+.sig-info .sname { color: var(--text); letter-spacing: 0.15em; }
+.sig-info .stag { color: var(--faint); }
+
+/* raw log */
+.raw-log { font-size: 12px; }
+.raw-log .ldate { color: var(--red); }
+.raw-log .lfrom { color: var(--faint); }
+.raw-log .ltitle { color: var(--text); }
+.raw-log .lbody { color: var(--dim); margin: 4px 0 0 0; max-width: 64ch; }
+.raw-sep { color: #240c0c; margin: 14px 0; user-select: none; }
+
+/* dropdowns */
+details.drop { border: 1px solid var(--darkred); background: rgba(2,1,1,0.9); margin-bottom: 8px; }
+details.drop summary {
+  cursor: pointer; list-style: none; padding: 7px 12px;
+  font-size: 11px; color: var(--dim); letter-spacing: 0.1em; user-select: none;
+}
+details.drop summary::-webkit-details-marker { display: none; }
+details.drop summary::before { content: '[+] '; color: var(--red); }
+details.drop[open] summary::before { content: '[-] '; }
+details.drop summary:hover { color: var(--text); }
+details.drop[open] summary { border-bottom: 1px dashed var(--darkred); color: var(--text); }
+details.drop .drop-body { padding: 10px 14px; font-size: 11px; color: var(--dim); }
+details.drop .drop-body p { margin-bottom: 10px; max-width: 62ch; }
+details.drop .drop-body p:last-child { margin-bottom: 0; }
+
+table.codex { width: 100%; border-collapse: collapse; font-size: 10px; }
+table.codex td { border: 1px solid var(--darkred); padding: 3px 7px; color: var(--dim); }
+table.codex td:first-child { color: var(--red); text-align: center; }
+
+.gb-row { padding: 5px 0; border-bottom: 1px dotted #240c0c; font-size: 10px; }
+.gb-row:last-child { border-bottom: none; }
+.gb-h { color: var(--text); }
+.gb-m { color: var(--dim); }
+
+/* redaction */
+.redact {
+  background: var(--darkred); color: var(--darkred);
+  user-select: none; letter-spacing: 0;
+}
+.redact:hover { background: var(--deep); color: var(--ember); }
+
+/* glitch text */
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after {
+  content: attr(data-t);
+  position: absolute; left: 0; top: 0; width: 100%;
+  overflow: hidden; pointer-events: none;
+}
+.glitch::before {
+  color: #ff2020; clip-path: inset(20% 0 55% 0);
+  animation: g1 3.7s steps(2) infinite;
+}
+.glitch::after {
+  color: #6e1010; clip-path: inset(60% 0 15% 0);
+  animation: g2 2.9s steps(2) infinite;
+}
+@keyframes g1 { 0%,94%,100% { transform: none; opacity: 0; } 95%,99% { transform: translateX(2px); opacity: 0.8; } }
+@keyframes g2 { 0%,91%,100% { transform: none; opacity: 0; } 92%,96% { transform: translateX(-2px); opacity: 0.8; } }
+
+/* slow breathing on some containers */
+.breathe { animation: cbreathe 11s ease-in-out infinite; }
+@keyframes cbreathe {
+  0%,100% { border-color: var(--border); }
+  50% { border-color: #7d1e1e; }
+}
+
+/* wrong-clock */
+.wrongtime { color: var(--faint); }
+.wrongtime b { color: var(--ember); font-weight: normal; }
+
+.ticker-shell { overflow: hidden; border-top: 1px solid var(--darkred); border-bottom: 1px solid var(--darkred); padding: 5px 0; margin: 40px 0 26px; }
+.ticker {
+  display: inline-block; white-space: nowrap;
+  font-size: 11px; color: var(--dim); letter-spacing: 0.2em;
+  animation: tick 45s linear infinite;
+}
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+footer { text-align: center; font-size: 10px; color: var(--faint); letter-spacing: 0.2em; line-height: 2.2; }
+</style>
+</head>
+<body>
+
+<canvas id="bg3d"></canvas>
+<div class="crt"></div>
+
+<div class="wrap" id="top">
+
+<!-- ═══ MASTHEAD ═════════════════════════════════════════ -->
+<pre class="masthead">
+███   █ █   █ █    █      ███  ███  █   █ ████ █████ █   █ █   █
+█  █  █ █   █ █    █     █     █  █ ██  █ █      █   █   █ ██ ██
+█   █ █ █   █ █    █      ██   █ █  █ █ █ █      █   █   █ █ █ █
+█    ██ █   █ █    █        █  █  █ █  ██ █      █   █   █ █   █
+█     █  ███  ████ ████  ███   █  █ █   █ ████   █    ███  █   █
+</pre>
+<div class="mast-sub">∴ THE BOARD REMEMBERS YOU ∴ NODE 1 OF <span class="glitch" data-t="1">1</span> ∴ EST. <span class="redact">not established</span> ∴</div>
+<div class="mast-stat">
+  LAST CALLER: <b>you</b> | CALLS TODAY: <b id="calls-stat">47</b> | MARKS: <b><span class="glitch" data-t="06">06</span></b> |
+  LOCAL TIME: <b id="wrong-clock">--:--:--</b> | STATUS: <b>LISTENING</b><span class="blink" style="color:var(--red);">▌</span>
+</div>
+
+<!-- ═══ ZONE A — LEFT SIDEBAR + MAIN ═════════════════════ -->
+<div class="zone-left">
+
+  <div>
+    <div class="side-box">
+      <div class="side-label">AREAS</div>
+      <div class="side-body">
+        <div class="menu-row"><a href="#w-gate"><span class="key">[1]</span> THE GATE</a></div>
+        <div class="menu-row"><a href="#w-manifest"><span class="key">[2]</span> MANIFEST</a></div>
+        <div class="menu-row"><a href="#bare-doctrine"><span class="key">[3]</span> DOCTRINE</a></div>
+        <div class="menu-row"><a href="#w-archive"><span class="key">[4]</span> ARCHIVE</a></div>
+        <div class="menu-row"><a href="#bare-log"><span class="key">[5]</span> LOG</a></div>
+        <div class="menu-row"><a href="#w-rules"><span class="key">[6]</span> RULES</a></div>
+        <div class="menu-row"><a href="#bare-reach"><span class="key">[7]</span> REACH</a></div>
+        <div class="menu-row" style="color:var(--faint);"><span class="key" style="color:var(--faint);">[8]</span> <span class="redact">do not</span></div>
+        <div style="margin-top:8px; color:var(--faint); font-size:10px;">keys 1–7 navigate. there is no 8.</div>
+      </div>
+    </div>
+
+    <div class="side-box breathe">
+      <div class="side-label">ORBITAL — <span style="color:var(--faint);">it watches back</span></div>
+      <canvas class="tj-canvas" id="tj1"></canvas>
+      <div class="tj-caption">MOVE CURSOR NEAR IT. CLICK TO WAKE IT. IT PREFERS TO SLEEP.</div>
+    </div>
+
+    <div class="side-box">
+      <div class="side-label">NOW BURNING</div>
+      <div class="side-body">
+        <div style="color:var(--text);">candle <span id="candle-num">04</span> of 06</div>
+        <div style="color:var(--ember); letter-spacing:2px;" id="candle-bar">▓▓▓▓▓▓▓░░░░░</div>
+        <div style="color:var(--faint); font-size:10px; margin-top:4px;" id="candle-note">est. 3 hrs to renewal rite</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div id="w-gate">
+      <pre id="main-sigil"></pre>
+      <div class="sigil-note">THE GREAT MARK — corruption is temporary. <span class="glitch" data-t="so are you.">so are you.</span></div>
+    </div>
+
+    <div class="win" id="w-manifest">
+      <div class="win-bar">
+        <span class="win-title">MANIFEST.TXT — last modified <span class="wrongtime"><b>tomorrow</b></span></span>
+        <span class="win-ctl">[-][□][x]</span>
+      </div>
+      <div class="win-body" style="font-size:12px; color:#a08c8c;">
+        <p style="margin-bottom:13px;">this board is a container for marks that route
+        intention. each was drawn in one line, without lifting the pen. we do not
+        remember whose hand held the pen. the paper was never found.</p>
+        <p style="margin-bottom:13px;">the marks are not decoration. they are addresses.
+        an address implies a place. a place implies something living at it. we advise
+        you not to complete this line of reasoning.</p>
+        <p style="color:var(--dim); font-size:11px;">nothing here is generated by chance.
+        the mutation you see in the glyphs is the mark breathing. it breathes at the same
+        rate you do. check.</p>
+      </div>
+    </div>
+
+    <details class="drop">
+      <summary>what is a thorn-line</summary>
+      <div class="drop-body"><p>a stroke that terminates on purpose. a line that chose
+      to stop. every mark carries at least one — without it, the intention leaks out
+      the open ends and pools somewhere below the page.</p></div>
+    </details>
+    <details class="drop">
+      <summary>why the character grid</summary>
+      <div class="drop-body"><p>if a mark survives translation into fixed cells, it was
+      structural. if it dies, it was only style. the grid also keeps them evenly spaced.
+      they need to be kept evenly spaced.</p></div>
+    </details>
+    <details class="drop">
+      <summary>do the marks do anything</summary>
+      <div class="drop-body"><p>they do exactly as much as you route through them.
+      you have already routed something through one. it happened when you read it.</p></div>
+    </details>
+    <details class="drop">
+      <summary>who maintains this board</summary>
+      <div class="drop-body"><p>the board maintains. that is the whole sentence.</p></div>
+    </details>
+  </div>
+</div>
+
+<!-- ═══ BARE — DOCTRINE ══════════════════════════════════ -->
+<div class="bare" id="bare-doctrine">
+  <div class="bare-head">══════ DOCTRINE ══════════════════════════════════════</div>
+  <p><span class="hi">I.</span> the surface is not neutral. every interface teaches its
+  user a posture. this one teaches stillness. hold still.</p>
+  <p><span class="hi">II.</span> red, and only red. other colors were tested. the testers
+  are <span class="redact">unavailable for comment</span>.</p>
+  <p><span class="hi">III.</span> density is devotion. many small things, each in its
+  case. some things in no case at all — like this text, and like whatever reads over
+  your shoulder while you read it.</p>
+  <p><span class="hi">IV.</span> animation must breathe, not perform. everything here
+  moves at the pace of a resting heartbeat. if the page ever moves faster, do not
+  match it.</p>
+  <p><span class="hi">V.</span> dead ends are load-bearing. some paths stop on purpose.
+  the difference between a door and a wall is which side you are standing on.</p>
+  <p><span class="hi">VI.</span> the mark holds. the mark returns. <span class="glitch" data-t="so do you.">so do you.</span></p>
+  <div class="bare-rule">──────────────────────────────────────────────────────</div>
+</div>
+
+<!-- ═══ CORRIDOR — wide interactive three.js strip ═══════ -->
+<div class="corridor-shell breathe">
+  <canvas id="corridor"></canvas>
+  <div class="tj-caption">THE CORRIDOR — it advances only while you watch it. cursor steers. it has no far end that we have found.</div>
+</div>
+
+<!-- ═══ ZONE B — MAIN + RIGHT SIDEBAR ════════════════════ -->
+<div class="zone-right">
+
+  <div>
+    <div class="win" id="w-archive">
+      <div class="win-bar">
+        <span class="win-title">SIGIL ARCHIVE — 6 files — <span class="glitch" data-t="7 files">6 files</span> — hover to disturb</span>
+        <span class="win-ctl">[-][□][x]</span>
+      </div>
+      <div class="win-body">
+        <div class="scrollbox h-320" style="padding-right:10px;">
+          <div class="sig-row">
+            <pre class="sig-art">  ╲ │ ╱
+ ──┼┼┼──
+  ╱ │ ╲
+    †</pre>
+            <div class="sig-info">
+              <div class="sname">CROSSING.01</div>
+              <div>for safe passage through hostile networks.</div>
+              <div class="stag">filed 2026.06.11 · 交差点 ∴ ∅→∅ · strokes: 5</div>
+            </div>
+          </div>
+          <div class="sig-row">
+            <pre class="sig-art"> ┌─╲╱─┐
+ │ ◇◇ │
+ └─╱╲─┘
+   ││</pre>
+            <div class="sig-info">
+              <div class="sname">VESSEL.02</div>
+              <div>holds what is given. returns nothing. it is very full now.</div>
+              <div class="stag">filed 2026.06.14 · κενό ∴ {} · strokes: 4</div>
+            </div>
+          </div>
+          <div class="sig-row">
+            <pre class="sig-art">   ╱╲
+  ╱††╲
+ ╱─┼┼─╲
+   ╲╱</pre>
+            <div class="sig-info">
+              <div class="sname">THORN.03</div>
+              <div>perimeter ward. drawn at every threshold. every one.</div>
+              <div class="stag">filed 2026.06.19 · ≠ ∈ ≠ · strokes: 6</div>
+            </div>
+          </div>
+          <div class="sig-row">
+            <pre class="sig-art"> ○──┼──○
+    │
+ ●──┼──●
+    ▽</pre>
+            <div class="sig-info">
+              <div class="sname">RELAY.04</div>
+              <div>carries a message the sender forgot. delivery pending since <span class="redact">before</span>.</div>
+              <div class="stag">filed 2026.06.25 · 中継 ∴ →→ · strokes: 7</div>
+            </div>
+          </div>
+          <div class="sig-row">
+            <pre class="sig-art">  ≡≡≡
+ ╱ ☾ ╲
+ ╲ ┼ ╱
+  ≡≡≡</pre>
+            <div class="sig-info">
+              <div class="sname">TIDE.05</div>
+              <div>for sleep debt and signal decay. you owe both.</div>
+              <div class="stag">filed 2026.07.03 · ☾ ∴ ∞ · strokes: 6</div>
+            </div>
+          </div>
+          <div class="sig-row">
+            <pre class="sig-art"> †─┐ ┌─†
+   ├─┤
+ †─┘ └─†
+    ·</pre>
+            <div class="sig-info">
+              <div class="sname">BIND.06</div>
+              <div>four anchors, one silence.</div>
+              <div class="stag">filed 2026.07.17 · ⊆ · ⊇ · strokes: 7</div>
+            </div>
+          </div>
+          <div class="sig-row" id="seventh" style="opacity:0.28;">
+            <pre class="sig-art">   ?
+  ? ?
+ ?   ?
+  ? ?
+   ?</pre>
+            <div class="sig-info">
+              <div class="sname">██████.07</div>
+              <div>this file is not in the archive. you are not reading this row.</div>
+              <div class="stag">filed 0000.00.00 · <span class="redact">it filed itself</span> · strokes: —</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bare" style="margin:26px 0 0;">
+      <div class="bare-head">══════ DISCARD BIN — failures kept as warning ════════</div>
+      <pre style="color:#3a0e0e; font-size:10px; line-height:1.3;">  ╳╳╳╳╳        ○ ○ ○       ────────       †††††
+  ╳   ╳         ╲│╱        ────────       †††††
+  ╳╳╳╳╳          ●
+  no thorn.   too symm.    a wall, not   all stop,
+  leaks.      inert.       a mark.       no route.</pre>
+      <p style="font-size:10px; color:var(--faint); margin-top:8px;">a fifth failure was
+      discarded and did not stay in the bin. if you find it, do not trace it.</p>
+    </div>
+  </div>
+
+  <div>
+    <div class="side-box breathe">
+      <div class="side-label">RELIC — <span style="color:var(--faint);">assembling</span></div>
+      <canvas class="tj-canvas" id="tj2"></canvas>
+      <div class="tj-caption">POINT SWARM — it is trying to become one of the marks. click to scatter it. it will try again.</div>
+    </div>
+
+    <div class="side-box">
+      <div class="side-label">WITNESSES</div>
+      <div class="side-body scrollbox h-160" style="padding-right:8px;">
+        <div class="gb-row"><span class="gb-h">wire.saint</span><br><span class="gb-m">traced thorn.03 onto my router. the leds blink in pairs now.</span></div>
+        <div class="gb-row"><span class="gb-h">0x_lament</span><br><span class="gb-m">the discard bin count is wrong. there were five yesterday.</span></div>
+        <div class="gb-row"><span class="gb-h">moth//moth</span><br><span class="gb-m">found this at 3am. it was already open in a tab i never opened.</span></div>
+        <div class="gb-row"><span class="gb-h">psalter.exe</span><br><span class="gb-m">vessel.02 returns nothing. i gave it my <span class="redact">name</span>. can confirm.</span></div>
+        <div class="gb-row"><span class="gb-h">y̷o̷u̷</span><br><span class="gb-m">✝ <span style="color:var(--faint);">[signed 4 minutes from now]</span></span></div>
+      </div>
+    </div>
+
+    <div class="side-box">
+      <div class="side-label">GLYPH CODEX</div>
+      <div class="side-body" style="padding:8px;">
+        <table class="codex">
+          <tr><td>†</td><td>thorn — seals intention</td></tr>
+          <tr><td>╳</td><td>crossing — decision point</td></tr>
+          <tr><td>◇</td><td>hollow — holds contents</td></tr>
+          <tr><td>○●</td><td>node — receive / store</td></tr>
+          <tr><td>≡</td><td>strata — foundation</td></tr>
+          <tr><td>☾</td><td>tide — decay and return</td></tr>
+          <tr><td>▽</td><td>drain — directed release</td></tr>
+          <tr><td>·</td><td>seed — not yet grown</td></tr>
+          <tr><td style="color:var(--faint);">?</td><td style="color:var(--faint);">— entry withheld —</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BARE — TRANSMISSION LOG ══════════════════════════ -->
+<div class="bare raw-log" id="bare-log">
+  <div class="bare-head">══════ TRANSMISSION LOG — order uncertain ════════════</div>
+
+  <div><span class="ldate">[2026.07.21]</span> <span class="lfrom">FROM: KEEPER</span> — <span class="ltitle">RE: air between the walls</span>
+  <div class="lbody">loosened the board. not everything needs a case. the doctrine and
+  this log sit directly on the dark now. the dark has not complained. the dark has
+  been very accommodating lately.</div></div>
+  <div class="raw-sep">- - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div><span class="ldate">[2026.07.19]</span> <span class="lfrom">FROM: KEEPER</span> — <span class="ltitle">RE: the archive is open</span>
+  <div class="lbody">six marks uploaded. six. i counted them twice and got six both
+  times. i am recording that i got six both times so that there is a record of six.</div></div>
+  <div class="raw-sep">- - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div><span class="ldate">[2026.07.0<span class="glitch" data-t="2">2</span>]</span> <span class="lfrom">FROM: KEEPER</span> — <span class="ltitle">RE: on thorn-lines</span>
+  <div class="lbody">a straight line is a statement. a branching line is a question.
+  the thorn is a line that chose to stop. every sigil needs at least one, or the
+  intention leaks out the open ends. we found where it pools. we sealed the room.</div></div>
+  <div class="raw-sep">- - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div><span class="ldate">[0000.00.00]</span> <span class="lfrom">FROM: <span class="redact">KEEPER</span></span> — <span class="ltitle">RE: RE: air between the walls</span>
+  <div class="lbody">this is a reply to a message that has not been written yet. do not
+  loosen the board. the cases were not decoration either. some things were in cases
+  for the same reason the marks have thorns.</div></div>
+  <div class="raw-sep">- - - - - - - - - - - - - - - - - - - - - - - - - - - -</div>
+
+  <div><span class="ldate">[2026.05.28]</span> <span class="lfrom">FROM: KEEPER</span> — <span class="ltitle">RE: groundbreaking</span>
+  <div class="lbody">registered the sanctum. one page, black, one mark in the center.
+  everything else grows from that seed or does not grow at all. the seed was already
+  here when i arrived. i have decided not to think about that.</div></div>
+</div>
+
+<!-- ═══ ZONE C ═══════════════════════════════════════════ -->
+<div class="zone-left">
+
+  <div>
+    <div class="side-box breathe">
+      <div class="side-label">PULSE — <span style="color:var(--faint);">not yours</span></div>
+      <canvas class="tj-canvas" id="tj3" style="height:130px;"></canvas>
+      <div class="tj-caption">A CARRIER WAVE. IT FLATLINES WHEN YOU LOOK AWAY. TRY IT.</div>
+    </div>
+    <div class="side-box">
+      <div class="side-label">SYSOP NOTE</div>
+      <div class="side-body">rules are descriptive, not prescriptive. they were written
+      after the marks, by watching which ones survived. the ones that did not survive
+      are in the bin. most of them.</div>
+    </div>
+    <div class="side-box">
+      <div class="side-label">DEPTH</div>
+      <div class="side-body" style="text-align:center;">
+        <div style="color:var(--red); font-size:16px;" id="depth-read">000m</div>
+        <div style="color:var(--faint); font-size:9px; letter-spacing:0.2em;">BELOW ENTRY POINT</div>
+        <div style="color:var(--faint); font-size:9px; margin-top:6px;" id="depth-warn"></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="win" id="w-rules">
+      <div class="win-bar">
+        <span class="win-title">RULES.TXT — read-only — it enforces itself</span>
+        <span class="win-ctl">[-][□][x]</span>
+      </div>
+      <div class="win-body">
+        <div class="scrollbox h-260" style="font-size:11px; color:var(--dim); padding-right:10px;">
+          <p style="margin-bottom:9px;"><span style="color:var(--red);">R1.</span> one line.
+          the original drawing must be completable without lifting the pen. the ascii
+          rebuild may cheat; the source may not. the source knows when you cheat.</p>
+          <p style="margin-bottom:9px;"><span style="color:var(--red);">R2.</span> at least
+          one thorn. no exceptions have survived. this is a record of outcomes, not a rule.</p>
+          <p style="margin-bottom:9px;"><span style="color:var(--red);">R3.</span> asymmetry
+          somewhere. perfect symmetry is inert. the mark needs an imbalance to want to
+          move. yes: want.</p>
+          <p style="margin-bottom:9px;"><span style="color:var(--red);">R4.</span> maximum
+          seven strokes. past seven it is no longer an illustration problem.</p>
+          <p style="margin-bottom:9px;"><span style="color:var(--red);">R5.</span> name it
+          after what it does. never after what it looks like. never after yourself.</p>
+          <p><span style="color:var(--red);">R6.</span> if it can be mistaken for a logo,
+          burn it. if it cannot be burned, <span class="redact">stop reading the rules</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bare" id="bare-reach" style="margin:32px 0 0;">
+      <div class="bare-head">══════ CORRESPONDENCE ════════════════════════════════</div>
+      <p>SIGNAL .... <a href="mailto:keeper@null-sanctum.example">keeper@null-sanctum.example</a> <!-- TODO: real address --></p>
+      <p>MIRROR .... <a href="https://neocities.org" rel="noopener">a district that resembles this one</a></p>
+      <p>FEED ...... plaintext endpoint planned. curl-able. it may answer before you ask.</p>
+      <p style="margin-top:16px;">commissions: three sentences maximum. what the mark is
+      for, where it will live, what it must never do. <span class="hi">do not describe how
+      it should look.</span> the shape arrives on its own. it always has.</p>
+      <p style="color:var(--faint);">messages are read at night. all messages are read at
+      night, including the ones you did not send.</p>
+    </div>
+  </div>
+</div>
+
+<div class="ticker-shell">
+  <span class="ticker" id="ticker-text"></span>
+</div>
+
+<footer>
+  <div>NULL_SANCTUM · NODE 1 OF 1 · <a href="#top">[RETURN — YOU WILL ANYWAY]</a></div>
+  <div>THE MARK HOLDS ∴ THE MARK RETURNS ∴ SO DO YOU</div>
+  <div style="color:#241616;">no cookies. no frameworks. nothing here is stored. everything here is kept.</div>
+</footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ════════════════ SHARED STATE ══════════════════════════ */
+const glyphPool = "╲╱│┼†◇○╳▽≡·×∅⟁◈☾";
+const mouse = { x: 0, y: 0, nx: 0, ny: 0 };
+addEventListener("mousemove", e => {
+  mouse.x = e.clientX; mouse.y = e.clientY;
+  mouse.nx = (e.clientX / innerWidth) * 2 - 1;
+  mouse.ny = (e.clientY / innerHeight) * 2 - 1;
+});
+
+/* ════════════════ MAIN SIGIL MUTATION ═══════════════════ */
+const trueForm = [
+"        ╲   │   ╱        ",
+"     †───╲  │  ╱───†     ",
+"          ╲ │ ╱          ",
+"   ○───────╳───────○     ",
+"          ╱ │ ╲          ",
+"     ┌───╱  │  ╲───┐     ",
+"     │      ◇      │     ",
+"     †──────┼──────†     ",
+"            │            ",
+"        ≡ ≡ ▽ ≡ ≡        "
+].join("\n");
+const sigilEl = document.getElementById("main-sigil");
+let display = trueForm.split("");
+function mutate() {
+  const n = 1 + Math.floor(Math.random() * 3);
+  for (let k = 0; k < n; k++) {
+    let i = Math.floor(Math.random() * display.length);
+    if (trueForm[i] !== " " && trueForm[i] !== "\n") {
+      display[i] = glyphPool[Math.floor(Math.random() * glyphPool.length)];
+      setTimeout(((idx) => () => {
+        display[idx] = trueForm[idx];
+        sigilEl.textContent = display.join("");
+      })(i), 400 + Math.random() * 900);
+    }
+  }
+  sigilEl.textContent = display.join("");
+  setTimeout(mutate, 350 + Math.random() * 1200);
+}
+sigilEl.textContent = trueForm;
+mutate();
+
+/* ════════════════ HOVER SCRAMBLE ════════════════════════ */
+document.querySelectorAll(".sig-row").forEach(row => {
+  const pre = row.querySelector(".sig-art");
+  if (!pre) return;
+  const original = pre.textContent;
+  let timer = null;
+  row.addEventListener("mouseenter", () => {
+    let ticks = 0;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      pre.textContent = original.split("").map(c =>
+        (c !== " " && c !== "\n" && Math.random() < 0.18)
+          ? glyphPool[Math.floor(Math.random() * glyphPool.length)]
+          : c
+      ).join("");
+      if (++ticks > 6) { clearInterval(timer); pre.textContent = original; }
+    }, 70);
+  });
+  row.addEventListener("mouseleave", () => { clearInterval(timer); pre.textContent = original; });
+});
+
+/* ════════════════ WRONG CLOCK ═══════════════════════════ */
+/* runs slightly too fast, occasionally skips backward */
+const clockEl = document.getElementById("wrong-clock");
+let fakeTime = Date.now();
+setInterval(() => {
+  fakeTime += 1000 * (1 + Math.random() * 0.4);          // too fast
+  if (Math.random() < 0.02) fakeTime -= 1000 * 90;        // skips back
+  const d = new Date(fakeTime);
+  clockEl.textContent =
+    String(d.getHours()).padStart(2,"0") + ":" +
+    String(d.getMinutes()).padStart(2,"0") + ":" +
+    String(d.getSeconds()).padStart(2,"0");
+}, 1000);
+
+/* calls counter drifts down as well as up */
+const callsEl = document.getElementById("calls-stat");
+let calls = 47;
+setInterval(() => {
+  calls += Math.random() < 0.7 ? 1 : -1;
+  callsEl.textContent = calls;
+}, 9000);
+
+/* candle behaves wrong occasionally */
+const candleEl = document.getElementById("candle-bar");
+const candleNum = document.getElementById("candle-num");
+const candleNote = document.getElementById("candle-note");
+let candleLevel = 7;
+setInterval(() => {
+  const flick = Math.random() < 0.3 ? (Math.random() < 0.5 ? -1 : 1) : 0;
+  const lvl = Math.max(4, Math.min(9, candleLevel + flick));
+  candleEl.textContent = "▓".repeat(lvl) + "░".repeat(12 - lvl);
+  if (Math.random() < 0.008) {
+    candleNum.textContent = "07";
+    candleNote.textContent = "there is no seventh candle";
+    setTimeout(() => {
+      candleNum.textContent = "04";
+      candleNote.textContent = "est. 3 hrs to renewal rite";
+    }, 2400);
+  }
+}, 600);
+
+/* rare full-page inversion flash */
+setInterval(() => {
+  if (Math.random() < 0.06) {
+    document.body.classList.add("invert-flash");
+    setTimeout(() => document.body.classList.remove("invert-flash"), 120);
+  }
+}, 14000);
+
+/* depth meter + warnings */
+const depthEl = document.getElementById("depth-read");
+const depthWarn = document.getElementById("depth-warn");
+addEventListener("scroll", () => {
+  const d = Math.floor(scrollY / 10);
+  depthEl.textContent = String(d).padStart(3, "0") + "m";
+  depthWarn.textContent =
+    d > 260 ? "turn back" :
+    d > 180 ? "pressure nominal. probably." :
+    d > 90  ? "light does not reach here" : "";
+}, { passive: true });
+
+/* number-key nav */
+const keyMap = { "1":"w-gate","2":"w-manifest","3":"bare-doctrine","4":"w-archive","5":"bare-log","6":"w-rules","7":"bare-reach" };
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (e.key === "8") {  /* there is no 8 */
+    document.body.classList.add("invert-flash");
+    setTimeout(() => document.body.classList.remove("invert-flash"), 120);
+    return;
+  }
+  const id = keyMap[e.key];
+  if (id) document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* ticker */
+const tickerMsg = " ∴ THE MARK HOLDS ∴ 6 SIGILS ON FILE ∴ 6 ∴ SIX ∴ DO NOT COUNT THEM YOURSELF ∴ COMMISSIONS READ AT NIGHT ∴ ALL MESSAGES READ AT NIGHT ∴ THERE IS NO 8 ∴ YOU HAVE BEEN HERE BEFORE ∴ ";
+document.getElementById("ticker-text").textContent = tickerMsg + tickerMsg;
+
+/* ════════════════ THREE.JS — LAYERED SCENES ═════════════ */
+const RED = 0xff2020, EMBER = 0x7d1010, DARK = 0x3d0a0a;
+
+/* ── BACKGROUND SCENE: drifting monolith field + dust ──── */
+(function bgScene() {
+  const canvas = document.getElementById("bg3d");
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x040202, 0.055);
+  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 200);
+  camera.position.set(0, 0, 14);
+  function size() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+  }
+  size(); addEventListener("resize", size);
+
+  /* dust: slow-falling particle field */
+  const DUST = 700;
+  const dustPos = new Float32Array(DUST * 3);
+  for (let i = 0; i < DUST; i++) {
+    dustPos[i*3]   = (Math.random() - 0.5) * 60;
+    dustPos[i*3+1] = (Math.random() - 0.5) * 40;
+    dustPos[i*3+2] = (Math.random() - 0.5) * 40;
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    color: EMBER, size: 0.06, transparent: true, opacity: 0.6
+  }));
+  scene.add(dust);
+
+  /* distant monoliths: tall thin boxes, slightly tilted, drifting */
+  const monoliths = [];
+  for (let i = 0; i < 9; i++) {
+    const h = 6 + Math.random() * 10;
+    const m = new THREE.Mesh(
+      new THREE.BoxGeometry(0.6, h, 0.6),
+      new THREE.MeshBasicMaterial({ color: DARK, wireframe: true, transparent: true, opacity: 0.5 })
+    );
+    m.position.set((Math.random() - 0.5) * 50, (Math.random() - 0.5) * 16, -12 - Math.random() * 30);
+    m.rotation.z = (Math.random() - 0.5) * 0.25;
+    m.userData.drift = 0.0008 + Math.random() * 0.0015;
+    m.userData.phase = Math.random() * Math.PI * 2;
+    scene.add(m);
+    monoliths.push(m);
+  }
+
+  /* one vast ring, far away, rotating imperceptibly */
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(22, 0.15, 8, 90),
+    new THREE.MeshBasicMaterial({ color: EMBER, wireframe: true, transparent: true, opacity: 0.35 })
+  );
+  ring.position.z = -40;
+  scene.add(ring);
+
+  (function anim() {
+    const t = Date.now() * 0.001;
+    /* camera parallax follows cursor, delayed and reluctant */
+    camera.position.x += ((mouse.nx * 2.2) - camera.position.x) * 0.01;
+    camera.position.y += ((-mouse.ny * 1.4) - camera.position.y) * 0.01;
+    camera.lookAt(0, 0, -20);
+
+    dust.rotation.y = t * 0.01;
+    const p = dustGeo.attributes.position.array;
+    for (let i = 0; i < DUST; i++) {
+      p[i*3+1] -= 0.004;
+      if (p[i*3+1] < -20) p[i*3+1] = 20;
+    }
+    dustGeo.attributes.position.needsUpdate = true;
+
+    monoliths.forEach(m => {
+      m.position.y += Math.sin(t * 0.3 + m.userData.phase) * m.userData.drift;
+      m.rotation.y += 0.0006;
+    });
+    ring.rotation.z = t * 0.015;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(anim);
+  })();
+})();
+
+/* helper for widget scenes */
+function makeScene(canvasId, heightPx) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return null;
+  const w = canvas.clientWidth || 200;
+  const h = heightPx || canvas.clientHeight || 180;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setSize(w, h, false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 100);
+  camera.position.z = 4;
+  return { canvas, renderer, scene, camera, w, h };
+}
+
+/* ── WIDGET 1: ORBITAL — sleeping eye-structure ─────────
+   nested gimbal rings + core octahedron. cursor proximity
+   agitates it; clicking "wakes" it (fast spin, red flare)
+   then it calms back down. it slightly turns toward the
+   cursor. */
+(function orbital() {
+  const s = makeScene("tj1", 180);
+  if (!s) return;
+  const group = new THREE.Group();
+  const rings = [];
+  for (let i = 0; i < 3; i++) {
+    const r = new THREE.Mesh(
+      new THREE.TorusGeometry(1.5 - i * 0.35, 0.02, 6, 60),
+      new THREE.MeshBasicMaterial({ color: i === 0 ? DARK : EMBER, wireframe: true, transparent: true, opacity: 0.7 })
+    );
+    r.rotation.x = Math.random() * Math.PI;
+    r.rotation.y = Math.random() * Math.PI;
+    group.add(r);
+    rings.push(r);
+  }
+  const core = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.42, 0),
+    new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.9 })
+  );
+  group.add(core);
+  s.scene.add(group);
+
+  let agitation = 0;      // 0 = asleep, 1 = fully awake
+  let localMouse = { x: 0, y: 0, inside: false };
+  s.canvas.addEventListener("mousemove", e => {
+    const r = s.canvas.getBoundingClientRect();
+    localMouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    localMouse.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+    localMouse.inside = true;
+  });
+  s.canvas.addEventListener("mouseleave", () => localMouse.inside = false);
+  s.canvas.addEventListener("click", () => { agitation = 1; });
+
+  (function anim() {
+    const t = Date.now() * 0.001;
+    /* proximity agitation rises when cursor inside, decays otherwise */
+    if (localMouse.inside) agitation = Math.min(1, agitation + 0.004);
+    agitation *= 0.985;
+
+    const base = 0.002 + agitation * 0.09;
+    rings.forEach((r, i) => {
+      r.rotation.x += base * (i + 1) * (i % 2 ? 1 : -1);
+      r.rotation.y += base * (1.3 + i * 0.4);
+    });
+    core.rotation.y += 0.004 + agitation * 0.15;
+    core.scale.setScalar(1 + Math.sin(t * 1.2) * 0.05 + agitation * 0.35);
+    core.material.opacity = 0.5 + agitation * 0.5;
+
+    /* it turns toward the cursor. slowly. */
+    if (localMouse.inside) {
+      group.rotation.y += (localMouse.x * 0.6 - group.rotation.y) * 0.02;
+      group.rotation.x += (localMouse.y * 0.4 - group.rotation.x) * 0.02;
+    } else {
+      group.rotation.y *= 0.995;
+      group.rotation.x *= 0.995;
+    }
+
+    s.renderer.render(s.scene, s.camera);
+    requestAnimationFrame(anim);
+  })();
+})();
+
+/* ── WIDGET 2: RELIC — point swarm assembling a mark ────
+   ~400 points wander chaotically, then gather into a
+   3D thorn-sigil wireframe shape, hold it, dissolve,
+   repeat. clicking scatters them violently. */
+(function relic() {
+  const s = makeScene("tj2", 180);
+  if (!s) return;
+  const N = 420;
+
+  /* target shape: points sampled along a spiky 3D sigil path */
+  const targets = [];
+  const path = [
+    [0,1.6,0],[0,-1.6,0],[0,0,0],[-1.3,0.8,0],[0,0,0],[1.3,0.8,0],[0,0,0],
+    [-1.0,-1.0,0.5],[0,0,0],[1.0,-1.0,-0.5],[0,0,0],[0,0,1.2],[0,0,-1.2]
+  ];
+  for (let i = 0; i < N; i++) {
+    const seg = Math.floor(Math.random() * (path.length - 1));
+    const f = Math.random();
+    targets.push([
+      path[seg][0] + (path[seg+1][0] - path[seg][0]) * f + (Math.random()-0.5)*0.05,
+      path[seg][1] + (path[seg+1][1] - path[seg][1]) * f + (Math.random()-0.5)*0.05,
+      path[seg][2] + (path[seg+1][2] - path[seg][2]) * f + (Math.random()-0.5)*0.05
+    ]);
+  }
+
+  const pos = new Float32Array(N * 3);
+  const vel = new Float32Array(N * 3);
+  for (let i = 0; i < N * 3; i++) {
+    pos[i] = (Math.random() - 0.5) * 6;
+    vel[i] = (Math.random() - 0.5) * 0.02;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({
+    color: RED, size: 0.045, transparent: true, opacity: 0.85
+  }));
+  s.scene.add(pts);
+
+  /* phases: 0 wander, 1 assemble, 2 hold, back to 0 */
+  let phase = 0, phaseStart = Date.now();
+  const durations = [5000, 6000, 4500];
+
+  s.canvas.addEventListener("click", () => {
+    phase = 0; phaseStart = Date.now();
+    for (let i = 0; i < N * 3; i++) vel[i] = (Math.random() - 0.5) * 0.4; /* violent scatter */
+  });
+
+  (function anim() {
+    const elapsed = Date.now() - phaseStart;
+    if (elapsed > durations[phase]) { phase = (phase + 1) % 3; phaseStart = Date.now(); }
+
+    for (let i = 0; i < N; i++) {
+      const ix = i * 3;
+      if (phase === 0) {
+        /* wander */
+        vel[ix]   += (Math.random() - 0.5) * 0.004;
+        vel[ix+1] += (Math.random() - 0.5) * 0.004;
+        vel[ix+2] += (Math.random() - 0.5) * 0.004;
+        vel[ix] *= 0.98; vel[ix+1] *= 0.98; vel[ix+2] *= 0.98;
+        pos[ix] += vel[ix]; pos[ix+1] += vel[ix+1]; pos[ix+2] += vel[ix+2];
+      } else {
+        /* assemble / hold: spring toward target */
+        const k = phase === 1 ? 0.02 : 0.09;
+        pos[ix]   += (targets[i][0] - pos[ix]) * k;
+        pos[ix+1] += (targets[i][1] - pos[ix+1]) * k;
+        pos[ix+2] += (targets[i][2] - pos[ix+2]) * k;
+        /* held form trembles */
+        if (phase === 2) {
+          pos[ix]   += (Math.random() - 0.5) * 0.012;
+          pos[ix+1] += (Math.random() - 0.5) * 0.012;
+        }
+      }
+    }
+    geo.attributes.position.needsUpdate = true;
+    pts.rotation.y += 0.003;
+    pts.material.opacity = phase === 2 ? 0.95 : 0.7;
+
+    s.renderer.render(s.scene, s.camera);
+    requestAnimationFrame(anim);
+  })();
+})();
+
+/* ── WIDGET 3: PULSE — carrier wave that watches you ────
+   oscillating line. flatlines when the tab loses focus or
+   the cursor leaves the window; resumes when you return. */
+(function pulse() {
+  const s = makeScene("tj3", 130);
+  if (!s) return;
+  s.camera.position.z = 5;
+  const N = 80;
+  const positions = new Float32Array(N * 3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: RED, transparent: true, opacity: 0.85 }));
+  s.scene.add(line);
+
+  let alive = 1; /* 1 = beating, decays to 0 when unwatched */
+  let watched = true;
+  document.addEventListener("visibilitychange", () => watched = !document.hidden);
+  document.addEventListener("mouseleave", () => watched = false);
+  document.addEventListener("mouseenter", () => watched = true);
+
+  (function anim() {
+    alive += ((watched ? 1 : 0) - alive) * 0.02;
+    const t = Date.now() * 0.002;
+    for (let i = 0; i < N; i++) {
+      const x = (i / (N - 1)) * 6 - 3;
+      positions[i*3] = x;
+      /* heartbeat-ish: sharp spike + sine floor, scaled by alive */
+      const beat = Math.pow(Math.max(0, Math.sin(t * 1.4 + x * 0.5)), 9) * 1.1;
+      positions[i*3+1] = (beat + Math.sin(x * 3 + t) * 0.12) * alive;
+      positions[i*3+2] = 0;
+    }
+    geo.attributes.position.needsUpdate = true;
+    line.material.opacity = 0.25 + alive * 0.6;
+    s.renderer.render(s.scene, s.camera);
+    requestAnimationFrame(anim);
+  })();
+})();
+
+/* ── CORRIDOR — endless receding frame tunnel ───────────
+   square wireframe frames recede into fog. camera moves
+   forward only while cursor is over the canvas; cursor
+   position steers. frames wrap from behind. occasionally
+   one frame is subtly wrong (tilted, off-center). */
+(function corridor() {
+  const canvas = document.getElementById("corridor");
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x020101, 0.09);
+  const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 100);
+  function size() {
+    const w = canvas.clientWidth || 800;
+    const h = 240;
+    renderer.setSize(w, h, false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  size(); addEventListener("resize", size);
+
+  const FRAMES = 26;
+  const frames = [];
+  for (let i = 0; i < FRAMES; i++) {
+    const geo = new THREE.EdgesGeometry(new THREE.PlaneGeometry(3.4, 2.2));
+    const mat = new THREE.LineBasicMaterial({
+      color: i % 5 === 0 ? RED : EMBER, transparent: true, opacity: 0.7
+    });
+    const frame = new THREE.LineSegments(geo, mat);
+    frame.position.z = -i * 2;
+    /* every so often, a frame is wrong */
+    if (Math.random() < 0.15) {
+      frame.rotation.z = (Math.random() - 0.5) * 0.3;
+      frame.position.x = (Math.random() - 0.5) * 0.8;
+      frame.userData.wrong = true;
+    }
+    scene.add(frame);
+    frames.push(frame);
+  }
+  /* a distant mark hanging in the corridor: small octahedron */
+  const far = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.25, 0),
+    new THREE.MeshBasicMaterial({ color: RED, wireframe: true, transparent: true, opacity: 0.9 })
+  );
+  far.position.z = -30;
+  scene.add(far);
+
+  let over = false, steer = { x: 0, y: 0 };
+  canvas.addEventListener("mouseenter", () => over = true);
+  canvas.addEventListener("mouseleave", () => over = false);
+  canvas.addEventListener("mousemove", e => {
+    const r = canvas.getBoundingClientRect();
+    steer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    steer.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+  });
+
+  let z = 0;
+  (function anim() {
+    const t = Date.now() * 0.001;
+    if (over) z += 0.035;                       /* advances only while watched */
+    camera.position.x += (steer.x * 0.7 - camera.position.x) * 0.03;
+    camera.position.y += (-steer.y * 0.45 - camera.position.y) * 0.03;
+    camera.position.z = 2 - (z % 2);
+    camera.lookAt(camera.position.x * 0.5, camera.position.y * 0.5, -10);
+
+    frames.forEach((f, i) => {
+      let fz = -i * 2 + (z % 2);
+      f.position.z = fz;
+      if (f.userData.wrong) f.rotation.z += Math.sin(t + i) * 0.0006;
+    });
+    far.rotation.y = t * 0.4;
+    far.position.x = Math.sin(t * 0.2) * 0.5;
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(anim);
+  })();
+})();
+</script>
+</body>
+</html>
